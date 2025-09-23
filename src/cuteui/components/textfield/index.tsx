@@ -41,10 +41,10 @@ export const TextField: React.FC<CustomTextFieldProps> = ({
 }) => {
   return (
     <div className="w-full">
-      <InputLabel htmlFor={id} className="mb-3 self-start">
-        <Typography className={cn('text-text-primary bodyRegular', labelClassName)}>
+      <InputLabel htmlFor={id} className="mb-2 self-start">
+        <Typography className={cn('text-base font-semibold text-text-primary', labelClassName)}>
           {labelName}
-          {required && <span className="text-red-500"> *</span>}
+          {required && <span className="text-error-main"> *</span>}
         </Typography>
       </InputLabel>
       <input
@@ -58,14 +58,14 @@ export const TextField: React.FC<CustomTextFieldProps> = ({
         style={{ ...props }}
         disabled={disabled}
         className={cn(
-          `border-0 bodyMedium rounded-md bg-text-hint p-2 w-full text-text-primary ring-1 ring-inset ring-text-secondary placeholder:text-text-secondary focus:ring-1 focus:ring-inset ${
-            error ? 'focus:ring-red-500' : 'focus:ring-primary-main'
-          } ${disabled ? 'opacity-50 cursor-not-allowed bg-background-disabled' : ''}`,
+          `border-0 text-base rounded-lg bg-background-default p-3 w-full text-text-primary ring-1 ring-inset ring-gray-300 placeholder:text-text-secondary focus:ring-2 focus:ring-inset ${
+            error ? 'focus:ring-error-main' : 'focus:ring-primary-main'
+          } ${disabled ? 'opacity-50 cursor-not-allowed bg-background-disabled' : ''} shadow-sm`,
           className
         )}
       />
       {error && errorMessage && (
-        <Typography variant="body2" color="error">
+        <Typography variant="body2" color="error" className="mt-1">
           {errorMessage}
         </Typography>
       )}

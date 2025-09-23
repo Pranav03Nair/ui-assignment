@@ -31,6 +31,14 @@ type RawOption =
   | string
   | { value: string; label: string; avatarUrl?: string; icon?: React.ReactNode };
 
+// Export this type for external use
+export type CustomSelectOption = {
+  value: string;
+  label: string;
+  avatarUrl?: string;
+  icon?: React.ReactNode;
+};
+
 type Option = { value: string; label: string; avatarUrl?: string; icon?: React.ReactNode };
 const toOption = (o: RawOption): Option => (typeof o === 'string' ? { value: o, label: o } : o);
 

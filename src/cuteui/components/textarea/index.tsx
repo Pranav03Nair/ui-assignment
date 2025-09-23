@@ -36,10 +36,10 @@ export const TextArea = ({
 }: TextAreaProps) => {
   return (
     <div>
-      <InputLabel htmlFor={labelName} className="mb-3 self-start">
-        <Typography className={cn('text-text-primary bodyRegular', labelClassName)}>
+      <InputLabel htmlFor={labelName} className="mb-2 self-start">
+        <Typography className={cn('text-base font-semibold text-text-primary', labelClassName)}>
           {labelName}
-          {required && <span className="text-red-500"> *</span>}
+          {required && <span className="text-error-main"> *</span>}
         </Typography>
       </InputLabel>
       <textarea
@@ -51,12 +51,14 @@ export const TextArea = ({
         onKeyDown={onKeyDown}
         style={{ ...props, height }}
         className={cn(
-          `resize-none w-full rounded-md bodyMedium border-0 ring-1 ring-inset ring-text-secondary p-2 focus:ring-1 ${error ? 'focus:ring-red-500' : 'focus:ring-primary-main'} focus:ring-inset placeholder:text-text-secondary text-text-primary`,
+          `resize-none w-full rounded-lg text-base border-0 ring-1 ring-inset ring-gray-300 p-3 focus:ring-2 focus:ring-inset ${
+            error ? 'focus:ring-error-main' : 'focus:ring-primary-main'
+          } focus:border-transparent placeholder:text-text-secondary text-text-primary shadow-sm`,
           className
         )}
       ></textarea>
       {error && (
-        <Typography variant="body2" color="error">
+        <Typography variant="body2" color="error" className="mt-1">
           {errorMessage}
         </Typography>
       )}
