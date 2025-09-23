@@ -38,6 +38,7 @@
     "@mui/x-charts": "^7.6.0",
     "@mui/x-data-grid": "^7.5.0",
     "@mui/x-date-pickers": "^7.0.2",
+    "@phosphor-icons/react": "github:phosphor-icons/react",
     "@rjsf/core": "^5.20.1",
     "@rjsf/mui": "^5.20.1",
     "@rjsf/utils": "^5.24.3",
