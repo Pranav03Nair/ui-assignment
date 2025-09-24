@@ -1,0 +1,196 @@
+{
+  "nodes": [
+    {
+      "id": "node-1",
+      "type": "digest",
+      "position": {
+        "x": 34.78702197494886,
+        "y": -61.65858283255197
+      },
+      "data": {
+        "name": "Influence Digest - Instagram",
+        "description": "Hitting Influencers with Promotion Messages",
+        "tag": "influencer_digest",
+        "notificationType": "marketing"
+      },
+      "selected": false,
+      "measured": {
+        "width": 381,
+        "height": 171
+      },
+      "dragging": false
+    },
+    {
+      "id": "node-3",
+      "type": "recipient",
+      "position": {
+        "x": 107.20000000000002,
+        "y": 185.67999999999998
+      },
+      "data": {
+        "platform": "linkedin",
+        "recipientType": "target_audience",
+        "segment": "active_users"
+      },
+      "selected": false,
+      "measured": {
+        "width": 238,
+        "height": 143
+      },
+      "dragging": false
+    },
+    {
+      "id": "node-4",
+      "type": "condition",
+      "position": {
+        "x": 116.36973891831235,
+        "y": 382.650825322859
+      },
+      "data": {
+        "conditionName": "Check 1",
+        "combinator": "AND",
+        "conditions": [
+          {
+            "dataProperty": "user_type",
+            "operator": "eq",
+            "value": "Daily User"
+          },
+          {
+            "dataProperty": "country",
+            "operator": "eq",
+            "value": "India"
+          }
+        ]
+      },
+      "selected": false,
+      "measured": {
+        "width": 220,
+        "height": 171
+      },
+      "dragging": false
+    },
+    {
+      "id": "node-5",
+      "type": "channel_router",
+      "position": {
+        "x": -134.71999999999994,
+        "y": 645.7599999999999
+      },
+      "data": {
+        "strategy": "parallel",
+        "channels": [
+          {
+            "channel": "email",
+            "template": "#1234"
+          }
+        ]
+      },
+      "selected": false,
+      "measured": {
+        "width": 280,
+        "height": 139
+      },
+      "dragging": false
+    },
+    {
+      "id": "node-6",
+      "type": "channel_email",
+      "position": {
+        "x": -115.99999999999991,
+        "y": 847.3599999999998
+      },
+      "data": {
+        "template": "Hello . . . .",
+        "subject": "To all Influencers",
+        "body": ". . . .",
+        "from": "qwerty",
+        "replyTo": "qwerty"
+      },
+      "selected": true,
+      "measured": {
+        "width": 240,
+        "height": 79
+      },
+      "dragging": false
+    },
+    {
+      "id": "node-7",
+      "type": "delay",
+      "position": {
+        "x": 232,
+        "y": 648
+      },
+      "data": {
+        "duration": "10",
+        "unit": "minutes",
+        "description": ""
+      },
+      "selected": false,
+      "measured": {
+        "width": 220,
+        "height": 145
+      },
+      "dragging": false
+    },
+    {
+      "id": "node-8",
+      "type": "schedule",
+      "position": {
+        "x": 232,
+        "y": 896
+      },
+      "data": {
+        "startDateTime": "2025-10-01 00:00",
+        "repeat": "yes",
+        "intervalValue": "2",
+        "intervalUnit": "hours",
+        "description": ""
+      },
+      "selected": false,
+      "measured": {
+        "width": 254,
+        "height": 191
+      },
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "node-1",
+      "target": "node-3",
+      "id": "xy-edge__node-1-node-3"
+    },
+    {
+      "source": "node-3",
+      "target": "node-4",
+      "id": "xy-edge__node-3-node-4"
+    },
+    {
+      "source": "node-4",
+      "sourceHandle": "true",
+      "target": "node-5",
+      "id": "xy-edge__node-4true-node-5"
+    },
+    {
+      "source": "node-5",
+      "sourceHandle": "email",
+      "target": "node-6",
+      "id": "xy-edge__node-5email-node-6"
+    },
+    {
+      "source": "node-4",
+      "sourceHandle": "false",
+      "target": "node-7",
+      "id": "xy-edge__node-4false-node-7"
+    },
+    {
+      "source": "node-7",
+      "target": "node-8",
+      "id": "xy-edge__node-7-node-8"
+    }
+  ],
+  "workflowName": "Good Sample Flow",
+  "createdAt": "2025-09-23T14:17:08.601Z",
+  "id": "wf_1758573782522_o5vnzn",
+  "lastModified": "2025-09-24T05:34:51.875Z"
+}
